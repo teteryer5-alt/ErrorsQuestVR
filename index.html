@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ErrorsQuest</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top left, #1b1035, #05050a 70%);
+      color: #f4f4f8;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    /* Лёгкое фоновое свечение */
+    body::before {
+      content: "";
+      position: absolute;
+      width: 420px;
+      height: 420px;
+      background: #00f5d4;
+      filter: blur(180px);
+      opacity: 0.14;
+      top: -100px;
+      right: -100px;
+      pointer-events: none;
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(3rem, 9vw, 6.5rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      margin-bottom: 24px;
+      background: linear-gradient(90deg, #ffffff, #00f5d4);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    p {
+      font-size: clamp(1.1rem, 2.5vw, 1.5rem);
+      color: #b8c1d1;
+      max-width: 620px;
+      line-height: 1.5;
+    }
+
+    .download-btn {
+      position: fixed;
+      right: 32px;
+      bottom: 32px;
+      padding: 16px 34px;
+      font-size: 1.1rem;
+      font-weight: 700;
+      color: #05050a;
+      background: #00f5d4;
+      border: none;
+      border-radius: 14px;
+      text-decoration: none;
+      cursor: pointer;
+      box-shadow: 0 8px 30px rgba(0, 245, 212, 0.35);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      z-index: 10;
+    }
+
+    .download-btn:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 36px rgba(0, 245, 212, 0.55);
+    }
+
+    .download-btn:active {
+      transform: translateY(0);
+    }
+
+    @media (max-width: 600px) {
+      .download-btn {
+        right: 20px;
+        bottom: 20px;
+        padding: 14px 26px;
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="container">
+    <h1>ErrorsQuest</h1>
+    <p>Mr (Mixed Reality) игра для Vr коробок использующих телефон.</p>
+  </main>
+
+  <!-- Когда будет готов .apk, замени game.html на имя файла, например ErrorsQuest.apk, и добавь атрибут download -->
+  <a href="game.html" class="download-btn">Скачать</a>
+</body>
+</html>
