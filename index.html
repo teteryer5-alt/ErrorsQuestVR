@@ -4,6 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>ErrorsQuest</title>
+  <!-- Подключение твоей иконки (файл icon.png должен лежать рядом с index.html) -->
+  <link rel="icon" type="image/png" href="icon.png" />
+  <link rel="apple-touch-icon" href="icon.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -17,7 +20,6 @@
       padding: 0;
     }
 
-    /* Приятный глубокий синеватый фон вокруг карточки */
     body {
       min-height: 100vh;
       background:
@@ -30,9 +32,34 @@
       padding: 24px;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
       color: #f8fafc;
+      overflow-x: hidden;
     }
 
-    /* Карточка ("кубик"): светлее и насыщеннее фона, уходит в темноту вниз */
+    /* Анимации появления */
+    @keyframes cardAppear {
+      0% {
+        opacity: 0;
+        transform: translateY(36px) scale(0.95);
+        filter: blur(6px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+    }
+
+    @keyframes itemSlideUp {
+      0% {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      100% {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
     .card {
       position: relative;
       width: 100%;
@@ -51,10 +78,12 @@
       flex-direction: column;
       justify-content: space-between;
       overflow: hidden;
+      opacity: 0;
+      animation: cardAppear 0.75s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     .content {
-      max-width: 640px;
+      max-width: 680px;
       position: relative;
       z-index: 2;
     }
@@ -68,13 +97,31 @@
       color: #ffffff;
       text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
       margin-bottom: 20px;
+      opacity: 0;
+      animation: itemSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.2s forwards;
     }
 
-    p {
+    .description {
       font-size: clamp(1.05rem, 2vw, 1.35rem);
-      line-height: 1.55;
+      line-height: 1.65;
       color: #dbeafe;
       font-weight: 400;
+      opacity: 0;
+      animation: itemSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.35s forwards;
+    }
+
+    .discord-link {
+      color: #38bdf8;
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1.5px solid rgba(56, 189, 248, 0.45);
+      transition: color 0.2s ease, border-color 0.2s ease;
+      word-break: break-all;
+    }
+
+    .discord-link:hover {
+      color: #7dd3fc;
+      border-bottom-color: #7dd3fc;
     }
 
     .footer {
@@ -84,9 +131,10 @@
       margin-top: 40px;
       position: relative;
       z-index: 2;
+      opacity: 0;
+      animation: itemSlideUp 0.65s cubic-bezier(0.22, 1, 0.36, 1) 0.5s forwards;
     }
 
-    /* Голубая кнопка "Скачать" справа снизу */
     .download-btn {
       display: inline-flex;
       align-items: center;
@@ -134,7 +182,16 @@
   <main class="card">
     <div class="content">
       <h1>ErrorsQuest</h1>
-      <p>MR (Mixed Reality) игра для VR коробок, использующих телефон.</p>
+      <p class="description">
+        MR (Mixed Reality) игра для VR коробок, использующих телефон.<br />
+        Дискорд Канал:
+        <a
+          href="https://discord.gg/eNUgA8swqM"
+          class="discord-link"
+          target="_blank"
+          rel="noopener noreferrer"
+        >https://discord.gg/eNUgA8swqM</a>
+      </p>
     </div>
 
     <div class="footer">
