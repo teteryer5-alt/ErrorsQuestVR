@@ -17,32 +17,36 @@
       padding: 0;
     }
 
+    /* Приятный глубокий синеватый фон вокруг карточки */
     body {
       min-height: 100vh;
-      background-color: #04060d;
+      background:
+        radial-gradient(circle at 20% 15%, rgba(37, 99, 235, 0.22) 0%, transparent 50%),
+        radial-gradient(circle at 85% 85%, rgba(14, 165, 233, 0.14) 0%, transparent 45%),
+        linear-gradient(180deg, #071124 0%, #040914 100%);
       display: flex;
       align-items: center;
       justify-content: center;
       padding: 24px;
       font-family: "Inter", system-ui, -apple-system, sans-serif;
-      color: #f1f5f9;
+      color: #f8fafc;
     }
 
-    /* Главная карточка по твоему макету */
+    /* Карточка ("кубик"): светлее и насыщеннее фона, уходит в темноту вниз */
     .card {
       position: relative;
       width: 100%;
       max-width: 960px;
       min-height: 520px;
       padding: 56px 60px;
-      border-radius: 24px;
-      border: 1.5px solid rgba(56, 189, 248, 0.25);
+      border-radius: 16px;
+      border: 2px solid #02040a;
       background:
-        radial-gradient(circle at 50% 0%, rgba(29, 78, 216, 0.45) 0%, transparent 65%),
-        linear-gradient(180deg, #0b1f66 0%, #06123d 55%, #03081c 100%);
+        radial-gradient(circle at 50% 0%, rgba(59, 130, 246, 0.35) 0%, transparent 62%),
+        linear-gradient(180deg, #133899 0%, #091d59 55%, #03091c 100%);
       box-shadow:
-        0 25px 60px rgba(0, 0, 0, 0.75),
-        inset 0 1px 0 rgba(147, 197, 253, 0.2);
+        0 24px 60px rgba(0, 0, 0, 0.7),
+        inset 0 1px 0 rgba(147, 197, 253, 0.25);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -50,7 +54,7 @@
     }
 
     .content {
-      max-width: 620px;
+      max-width: 640px;
       position: relative;
       z-index: 2;
     }
@@ -62,14 +66,14 @@
       letter-spacing: -0.03em;
       line-height: 1.05;
       color: #ffffff;
-      text-shadow: 0 4px 24px rgba(56, 189, 248, 0.28);
+      text-shadow: 0 3px 18px rgba(0, 0, 0, 0.45);
       margin-bottom: 20px;
     }
 
     p {
       font-size: clamp(1.05rem, 2vw, 1.35rem);
       line-height: 1.55;
-      color: #cbd5e1;
+      color: #dbeafe;
       font-weight: 400;
     }
 
@@ -82,7 +86,7 @@
       z-index: 2;
     }
 
-    /* Голубая/синяя кнопка "Скачать" справа снизу */
+    /* Голубая кнопка "Скачать" справа снизу */
     .download-btn {
       display: inline-flex;
       align-items: center;
@@ -93,20 +97,20 @@
       font-weight: 600;
       color: #031525;
       text-decoration: none;
-      border-radius: 16px;
-      border: 1.5px solid rgba(186, 230, 253, 0.7);
+      border-radius: 14px;
+      border: 2px solid #041326;
       background: linear-gradient(135deg, #38bdf8 0%, #22d3ee 100%);
       box-shadow:
-        0 10px 30px rgba(34, 211, 238, 0.35),
-        inset 0 1px 0 rgba(255, 255, 255, 0.6);
+        0 10px 28px rgba(34, 211, 238, 0.35),
+        inset 0 1px 0 rgba(255, 255, 255, 0.65);
       transition: transform 0.2s ease, box-shadow 0.2s ease, filter 0.2s ease;
     }
 
     .download-btn:hover {
       transform: translateY(-3px);
-      filter: brightness(1.08);
+      filter: brightness(1.07);
       box-shadow:
-        0 16px 40px rgba(34, 211, 238, 0.55),
+        0 14px 36px rgba(34, 211, 238, 0.5),
         inset 0 1px 0 rgba(255, 255, 255, 0.8);
     }
 
@@ -134,7 +138,6 @@
     </div>
 
     <div class="footer">
-      <!-- Пока .apk не готов, ссылка ведёт на game.html -->
       <a href="game.html" class="download-btn">Скачать</a>
     </div>
   </main>
